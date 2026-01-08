@@ -1,0 +1,31 @@
+{
+  "name": "PHP DevContainer (Compose)",
+  "dockerComposeFile": [
+    "docker-compose.dev.yml"
+  ],
+  "service": "app",
+  "workspaceFolder": "/var/www/html",
+  "features": {
+    "ghcr.io/devcontainers/features/common-utils:2": {
+      "username": "vscode",
+      "installZsh": true
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "bmewburn.vscode-intelephense-client",
+        "xdebug.php-debug"
+      ],
+      "settings": {
+        "php.validate.executablePath": "/usr/local/bin/php",
+        "php.executablePath": "/usr/local/bin/php"
+      }
+    }
+  },
+  "forwardPorts": [
+    80
+  ],
+  "remoteUser": "vscode",
+  "shutdownAction": "stopCompose"
+}

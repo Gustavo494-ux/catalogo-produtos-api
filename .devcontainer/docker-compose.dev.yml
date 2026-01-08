@@ -1,0 +1,27 @@
+version: "3.8"
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: php-devcontainer-app
+    volumes:
+      - ..:/var/www/html:cached
+    ports:
+      - "8000:80"
+    environment:
+      # Ajuste se for usar Xdebug externamente
+      XDEBUG_MODE: debug,develop
+      XDEBUG_CLIENT_HOST: host.docker.internal
+    # Se quiser rodar o servidor embutido direto:
+    command: php -S 0.0.0.0:80 -t public
+
+  # Exemplo de banco (opcional, só para referência)
+  # db:
+  #   image: mysql:8.0
+  #   environment:
+  #     MYSQL_ROOT_PASSWORD: root
+  #     MYSQL_DATABASE: app
+  #   ports:
+  #     - "3306:3306"
