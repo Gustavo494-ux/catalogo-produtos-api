@@ -6,5 +6,6 @@ RUN apt-get update && \
     rm -rf /var/lib/apt/lists/*
 
 # Diretório de trabalho
+# RUN git config --global --add safe.directory /var/www/html
 WORKDIR /var/www/html
 RUN mkdir -p public

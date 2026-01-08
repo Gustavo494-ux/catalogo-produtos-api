@@ -1,5 +1,5 @@
 {
-  "name": "PHP DevContainer (Compose)",
+  "name": "Catalogo Produtos - API",
   "dockerComposeFile": [
     "docker-compose.dev.yml"
   ],
@@ -15,7 +15,18 @@
     "vscode": {
       "extensions": [
         "bmewburn.vscode-intelephense-client",
-        "xdebug.php-debug"
+        "xdebug.php-debug",
+        "ms-azuretools.vscode-containers",
+        "vscjava.vscode-java-pack",
+        "DavidAnson.vscode-markdownlint",
+        "MS-CEINTL.vscode-language-pack-pt-BR",
+        "PKief.material-icon-theme",
+        "mrmlnc.vscode-apache",
+        "ms-azuretools.vscode-docker",
+        "donjayamanne.git-extension-pack",
+        "donjayamanne.githistory",
+        "esbenp.prettier-vscode",
+        "MehediDracula.php-namespace-resolver"
       ],
       "settings": {
         "php.validate.executablePath": "/usr/local/bin/php",

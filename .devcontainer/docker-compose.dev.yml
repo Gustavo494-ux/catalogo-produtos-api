@@ -15,7 +15,8 @@ services:
       XDEBUG_MODE: debug,develop
       XDEBUG_CLIENT_HOST: host.docker.internal
     # Se quiser rodar o servidor embutido direto:
-    command: php -S 0.0.0.0:80 -t public
+    # command: php -S 0.0.0.0:80 -t public
+    command: sleep infinity
 
   # Exemplo de banco (opcional, só para referência)
   # db:
