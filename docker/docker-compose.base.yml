@@ -1,0 +1,35 @@
+volumes:
+    logs:
+    mysql_data:
+
+services:
+    app:
+        build: 
+            context: ../
+            dockerfile:  docker/Dockerfile.app.base
+        working_dir: /var/www/catalogo_produtos_api
+        container_name: app_catalogo_produtos_api
+        env_file:
+            - ../.env
+        ports:
+            - "8080:80"
+        environment:
+            docker: "true"
+        volumes:
+            - ..:/var/www/catalogo_produtos_api:cached
+            - ../logs:/var/www/catalogo_produtos_api/logs:cached
+
+    db:
+        image: mysql:8.0
+        env_file:
+            - ../.env
+        container_name: catalogo_produtos_db
+        environment:
+            MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+            MYSQL_DATABASE: ${DB_DATABASE}
+            MYSQL_USER: ${DB_USER}
+            MYSQL_PASSWORD: ${DB_PASSWORD}
+        ports:
+            - "${DB_PORTA}:3306"
+        volumes:
+            - mysql_data:/var/lib/mysql  

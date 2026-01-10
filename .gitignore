@@ -5,3 +5,10 @@
 /logs/*
 !/logs/README.md
 .phpunit.result.cache
+.env
+.cache/*
+.vscode-server/*
+.dotnet/*
+.gnupg
+.ssh
+.gitconfig

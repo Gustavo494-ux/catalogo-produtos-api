@@ -1,0 +1,37 @@
+version: "3.8"
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.app.base
+    container_name: dev_app_catalogo_produtos_api
+    env_file:
+      - ../.env
+    ports:
+      - "8080:80"
+    environment:
+      XDEBUG_MODE: debug,develop
+      XDEBUG_CLIENT_HOST: host.docker.internal
+      docker: "true"
+    command: sh ./scripts/init-dev.sh
+    volumes:
+      - ..:/var/www/catalogo_produtos_api:cached
+      - ../logs:/var/www/catalogo_produtos_api/logs:cached
+
+  db:
+    image: mysql:8.0
+    container_name: dev_catalogo_produtos_db
+    env_file:
+      - ../.env
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${DB_DATABASE}
+      MYSQL_USER: ${DB_USER}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+volumes:
+  mysql_data:
