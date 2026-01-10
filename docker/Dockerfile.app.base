@@ -11,4 +11,6 @@ RUN curl -sS https://getcomposer.org/installer \
 # Diretório de trabalho
 WORKDIR /var/www/catalogo_produtos_api
 
+SHELL [ "/bin/bash", "-c" ]
+
 CMD ["tail", "-f", "/dev/null"]
