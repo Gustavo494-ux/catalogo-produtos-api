@@ -27,4 +27,9 @@ return function (ContainerBuilder $containerBuilder) {
             return $logger;
         },
     ]);
+
+    $containerBuilder->addDefinitions([
+    PDO::class => fn() => PdoConnection::getInstance(),
+    PdoConnection::class => PdoConnection::create(...),
+]);
 };
