@@ -9,14 +9,16 @@ services:
       - ../.env
     ports:
       - "8080:80"
-    environment:
-      XDEBUG_MODE: debug,develop
-      XDEBUG_CLIENT_HOST: host.docker.internal
-      docker: "true"
+    # environment:
+    #   - XDEBUG_MODE=debug,develop
+    #   - XDEBUG_CONFIG="client_host=host.docker.internal client_port=9003 start_with_request=yes log=../../tmp/xdebug.log"
     command: sh ./scripts/init-dev.sh
     volumes:
-      - ..:/var/www/catalogo_produtos_api:cached
-      - ../logs:/var/www/catalogo_produtos_api/logs:cached
+      - ..:/var/www/html:cached
+      - ../logs:/var/www/html/logs:cached
+    # extra_hosts:
+    #   - "host.docker.internal:host-gateway"
+
 
   db:
     image: mysql:8.0

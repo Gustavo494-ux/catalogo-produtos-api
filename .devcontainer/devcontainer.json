@@ -4,25 +4,38 @@
     "docker-compose.yml"
   ],
   "service": "app",
-  "workspaceFolder": "/var/www/catalogo_produtos_api",
+  "workspaceFolder": "/var/www/html",
   "shutdownAction": "stopCompose",
-  "remoteUser": "www-data",
+  "remoteUser": "vscode",
   "features": {
+    "ghcr.io/devcontainers/features/php:1": {},
     "ghcr.io/devcontainers/features/common-utils:2": {
-      "username": "www-data",
-      "installZsh": true
+      "installZsh": true,
+      "configureZshAsDefaultShell": true,
+      "installOhMyZsh": true
     }
   },
   "customizations": {
-    "extensions": [
-      "bmewburn.vscode-intelephense-client",
-      "felixfbecker.php-debug",
-      "ikappas.composer",
-      "junstyle.php-cs-fixer",
-      "xdebug.php-debug"
-    ],
     "settings": {
       "php.validate.executablePath": "/usr/local/bin/php"
+    },
+    "vscode": {
+      "terminal.integrated.profiles.linux": {
+        "zsh": {
+          "path": "/bin/zsh"
+        }
+      },
+      "terminal.integrated.defaultProfile.linux": "zsh",
+      "extensions": [
+        "xdebug.php-debug",
+        "bmewburn.vscode-intelephense-client",
+        "felixfbecker.php-debug",
+        "ikappas.composer",
+        "junstyle.php-cs-fixer",
+        "xdebug.php-debug",
+        "mikestead.dotenv",
+        "xdebug.php-pack"
+      ]
     }
   }
 }

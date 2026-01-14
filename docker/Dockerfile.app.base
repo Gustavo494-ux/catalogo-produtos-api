@@ -1,16 +1,19 @@
-FROM php:8.4-cli
+FROM mcr.microsoft.com/devcontainers/php:8.4@sha256:b8baba5e6dd2f20d8573f1dd253d67a0a2b99a96bf3a59cababdf6cf630e91a2
 
-# Exemplos de pacotes extras
+# Pacotes extras
 RUN apt-get update && \
     apt-get install -y git unzip && \
-    rm -rf /var/lib/apt/lists/*
+    rm -rf /var/lib/apt/lists/* && \
+    composer require slim/slim:"4.*" && \
+    composer require slim/psr7 && \
+    composer install 
 
-RUN curl -sS https://getcomposer.org/installer \
-    | php -- --install-dir=/usr/local/bin --filename=composer
+# Diretório de trabalho e logs
+WORKDIR /var/www/html
+RUN git config --global --add safe.directory /var/www/html && \
+    mkdir -p /var/www/html/logs
+    # touch /var/www/logs/xdebug.log && \
+    # chmod 777 /var/www/logs/xdebug.log
 
-# Diretório de trabalho
-WORKDIR /var/www/catalogo_produtos_api
-
-SHELL [ "/bin/bash", "-c" ]
-
-CMD ["tail", "-f", "/dev/null"]
+EXPOSE 80
+CMD sleep infinity
