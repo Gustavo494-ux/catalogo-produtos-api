@@ -34,7 +34,8 @@
         "junstyle.php-cs-fixer",
         "xdebug.php-debug",
         "mikestead.dotenv",
-        "xdebug.php-pack"
+        "xdebug.php-pack",
+        "damianbal.php-class-generator-composer-psr-4"
       ]
     }
   }
