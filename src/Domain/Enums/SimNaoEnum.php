@@ -1,5 +1,5 @@
 <?php
-namespace App\Application\Enums;
+namespace App\Domain\Enums;
 
 enum SimNaoEnum: string {
     case SIM = '1';

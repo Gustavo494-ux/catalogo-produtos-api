@@ -1,5 +1,5 @@
 <?php
-namespace App\Application\Enums;
+namespace App\Domain\Enums;
 
 enum PerfilUsuarioEnum: string {
     case ADMIN = 'admin';

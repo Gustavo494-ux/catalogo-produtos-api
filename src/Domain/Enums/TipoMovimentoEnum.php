@@ -1,5 +1,5 @@
 <?php
-namespace App\Application\Enums;
+namespace App\Domain\Enums;
 
 enum TipoMovimentoEnum: string {
     case ENTRADA = 'entrada';

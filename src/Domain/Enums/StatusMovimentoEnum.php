@@ -1,5 +1,5 @@
 <?php
-namespace App\Application\Enums;
+namespace App\Domain\Enums;
 enum StatusMovimentoEnum: string {
     case PENDENTE = 'pendente';
     case PAGO = 'pago';
