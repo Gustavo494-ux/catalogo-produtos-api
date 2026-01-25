@@ -31,6 +31,9 @@ $dependencies($containerBuilder);
 $repositories = require __DIR__ . '/../app/repositories.php';
 $repositories($containerBuilder);
 
+$services = require __DIR__ . '/../app/services.php';
+$services($containerBuilder);
+
 // Build PHP-DI Container instance
 $container = $containerBuilder->build();
 

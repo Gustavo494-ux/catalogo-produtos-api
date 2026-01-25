@@ -2,14 +2,15 @@
 namespace App\Application\Actions\Usuario;
 
 use App\Application\Actions\ActionBase;
+use App\Domain\Usuario\UsuarioServiceInterface;
 use Psr\Log\LoggerInterface;
 
-
 abstract class UsuarioAction extends ActionBase
-{
-    public function __construct(LoggerInterface $logger)
+{   
+    protected UsuarioServiceInterface $usuarioService;
+    public function __construct(LoggerInterface $logger, UsuarioServiceInterface $usuarioService)
     {
         parent::__construct($logger);
-        // $this->userRepository = $userRepository;
+        $this->usuarioService = $usuarioService;
     }
 }

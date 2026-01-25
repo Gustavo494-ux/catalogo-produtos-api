@@ -2,7 +2,6 @@
 
 declare(strict_types=1);
 
-use App\Application\Actions\Test\TestHelloAction;
 use App\Application\Actions\User\ListUsersAction;
 use App\Application\Actions\User\ViewUserAction;
 use App\Application\Actions\Usuario\AtualizarUsuarioAction;
@@ -26,7 +25,14 @@ return function (App $app) {
 
     $app->group('/v1', function (Group $v1) {
         $v1->group('/publico', function (Group $publico) {
-            $publico->get('/',  TestHelloAction::class);
+            $publico->get('/',  function (Request $request, Response $response, $args) {
+                $response->getBody()->write("Hello");
+                return $response;
+            });
+             $publico->get('/info',  function (Request $request, Response $response, $args) {
+                phpinfo();
+                return $response;
+            });
         });
 
         $v1->group('/seguro', function (Group $seguro) {
