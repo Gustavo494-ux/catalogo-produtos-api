@@ -1,19 +1,30 @@
-FROM mcr.microsoft.com/devcontainers/php:8.4@sha256:b8baba5e6dd2f20d8573f1dd253d67a0a2b99a96bf3a59cababdf6cf630e91a2
+FROM php:8.2-fpm
+RUN apt-get update && apt-get install -y \
+		libfreetype-dev \
+		libjpeg62-turbo-dev \
+		libpng-dev \
+	&& docker-php-ext-configure gd --with-freetype --with-jpeg \
+	&& docker-php-ext-install -j$(nproc) gd
 
-# Pacotes extras
-RUN apt-get update && \
-    apt-get install -y git unzip && \
-    rm -rf /var/lib/apt/lists/* && \
-    composer require slim/slim:"4.*" && \
-    composer require slim/psr7 && \
-    composer install 
 
-# Diretório de trabalho e logs
 WORKDIR /var/www/html
-RUN git config --global --add safe.directory /var/www/html && \
-    mkdir -p /var/www/html/logs
-    # touch /var/www/logs/xdebug.log && \
-    # chmod 777 /var/www/logs/xdebug.log
+COPY . .
 
 EXPOSE 80
-CMD sleep infinity
+
+CMD [ "php", "-S", "0.0.0.0:80" ]
+
+
+## Funcional
+# FROM bitnami/laravel
+
+# # Instala extensões PDO conforme documentação oficial
+
+# WORKDIR /var/www/html
+# COPY . .
+
+# # RUN composer install
+
+# EXPOSE 8080
+
+# CMD [ "php", "-S", "0.0.0.0:8080" ]
