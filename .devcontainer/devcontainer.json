@@ -8,7 +8,6 @@
   "shutdownAction": "stopCompose",
   "remoteUser": "vscode",
   "features": {
-    "ghcr.io/devcontainers/features/php:1": {},
     "ghcr.io/devcontainers/features/common-utils:2": {
       "installZsh": true,
       "configureZshAsDefaultShell": true,
@@ -32,7 +31,6 @@
         "felixfbecker.php-debug",
         "ikappas.composer",
         "junstyle.php-cs-fixer",
-        "xdebug.php-debug",
         "mikestead.dotenv",
         "xdebug.php-pack",
         "damianbal.php-class-generator-composer-psr-4"
